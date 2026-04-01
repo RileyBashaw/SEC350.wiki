@@ -194,5 +194,7 @@ sudo vi /etc/rsyslog.conf
 Uncomment the following lines:
 <img width="382" height="139" alt="image" src="https://github.com/user-attachments/assets/7e40dbac-5b02-4e59-b5ad-9767a29d2bed" />
 
-
+```
+sudo systemctl restart rsyslog
+```
 
