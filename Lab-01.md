@@ -26,10 +26,11 @@ VYOS relies on "commit" and "save" actions in order to save configurations, whic
 
 # Set Hostname
 
+```
 configure
 set system host-name fw01-connor
 commit 
 save
 exit
-
+```
 
