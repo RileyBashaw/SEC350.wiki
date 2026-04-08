@@ -198,3 +198,27 @@ Uncomment the following lines:
 sudo systemctl restart rsyslog
 ```
 
+## Configure Rsyslog client on web01
+
+create the following file "/etc/rsyslog.d/sec350.conf" and add the following line:
+<img width="1090" height="72" alt="image" src="https://github.com/user-attachments/assets/3c514b4e-ae0a-4059-be09-1e8bb6854a9a" />
+
+#Line breakdown:
+user=syslog facility
+notice=syslog priority
+@=UDP
+@@=TCP
+172.16.50.5 = Remote syslog server IP
+
+After this, restart rsyslog.
+
+## Test rsyslog messaging from web01 to log01
+
+On log01 ```tail -f var/log/messages```
+
+# On web01, use logger utility to send the syslog message
+
+```sudo systemctl restart rsyslog
+logger -t test TESTFROMWEB01TOLOG01```
+
+Show message received from the log01 server:
