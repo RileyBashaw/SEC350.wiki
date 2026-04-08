@@ -54,8 +54,8 @@ mgmt01 is a Xubuntu VM that will be utilized for remote management. Later in thi
 If desired, it allows me to copy and paste to VMs such as my VYOS firewall.
 
 # Set up user configuration:
-
-```sudo adduser riley
+```
+sudo adduser riley
 sudo usermod -aG sudo riley```
 
 # Set up hostname:
