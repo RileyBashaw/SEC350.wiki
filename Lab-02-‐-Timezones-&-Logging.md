@@ -45,4 +45,29 @@ Once again, comment out the following line shown in the screenshot above:
 ```sudo systemctl restart rsyslog```
 
 # Deliverable #3:
+Show the log file with additional timestamp information on log01:
+[Insert Image]
+
+## Set up the mgmt01 VM
+
+mgmt01 is a Xubuntu VM that will be utilized for remote management. Later in this Lab, it will be set up with Chrome Remote Desktop.
+If desired, it allows me to copy and paste to VMs such as my VYOS firewall.
+
+# Set up user configuration:
+
+``` sudo adduser riley
+sudo usermod -aG sudo riley ```
+
+# Set up hostname:
+
+```sudo hostnamectl set-hostname mgmt01-riley```
+
+# Set up the network:
+
+utilize ```nmtui```
+
+Edit connection> Wired Connection 1> Manual IPV4 Connection: 172.16.150.10/24
+For both DNS and Gateway: 172.16.150.2
+
+
 
