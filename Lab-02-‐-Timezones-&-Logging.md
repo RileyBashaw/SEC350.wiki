@@ -115,4 +115,19 @@ save
 
 
 # Deliverable 4
+<img width="634" height="269" alt="image" src="https://github.com/user-attachments/assets/8b6d269e-ac99-401c-a474-8958db6f9f70" />
+
+**** Side note; HAD DIFFICULTY GETTING MGMT01 to stop crashing w/ Chrome Remote Desktop, but it was installed and showing as online.
+
+
+## Log Organization with log01
+
+Now we are uncommenting changes we made in the initial configuration for log01. This will allow us to separate our log files and place them in a directory hierarchy.
+
+# Comment out previous changes in /etc/rsyslog.conf
+
+```
+sudo nano /etc/rsyslog.conf
+```
+<img width="627" height="306" alt="image" src="https://github.com/user-attachments/assets/03409f86-5218-435f-811a-e1bc81d1b94f" />
 
