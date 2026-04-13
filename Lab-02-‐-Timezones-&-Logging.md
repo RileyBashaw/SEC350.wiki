@@ -134,3 +134,79 @@ sudo nano /etc/rsyslog.conf
 # Rsyslog Drop-In File from SEC350 Github
 
 This configuration file will create and name files based on the hostname it comes from, the date, and name of the process logged. The input for this will be over 514 UDP with the RemoteDevice ruleset. This utilizes dynamic template configuration.
+
+Copy the following and run it within log01:
+```
+cd /etc/rsyslog.d
+sudo wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+systemctl restart rsyslog
+```
+
+# Test the configuration using log01 and web01
+
+On web01 utilize the following:
+```
+logger -t I am testing rsyslog from web01
+```
+
+## Deliverable #5: 
+On log01 show the following:
+<img width="791" height="223" alt="image" src="https://github.com/user-attachments/assets/927cce6a-dd45-49fb-a243-2267511e2f0c" />
+<img width="838" height="67" alt="image" src="https://github.com/user-attachments/assets/faa43103-c7f3-456e-8ce3-1613130253b7" />
+
+On web01 show the following:
+<img width="848" height="66" alt="image" src="https://github.com/user-attachments/assets/ba6af223-bfa2-405a-b94d-2fe98d58a8af" />
+
+
+## Logging Authorization Events across VMs
+
+# On web01
+
+Now we will be modifying the rsyslog client config on web01 so they send to our log server (log01).
+```
+nano /etc/rsyslog.d/sec350.conf
+```
+<img width="410" height="148" alt="image" src="https://github.com/user-attachments/assets/b177c553-6af2-4ed0-afe3-f9cc43ec630c" />
+
+# Test on rw01 and web01
+
+On rw01
+SSH into web01 from rw01 and type in a wrong password to create an error log.
+<img width="840" height="315" alt="image" src="https://github.com/user-attachments/assets/9e244bbb-73bb-4b45-9129-de502239101e" />
+
+Utilize the following command to restart rsyslog:
+```
+sudo systemctl restart rsyslog
+```
+On web01
+```
+sudo cat /var/log/remote-syslog/web01-riley/2026.03.17.sshd.log
+```
+
+<img width="846" height="279" alt="image" src="https://github.com/user-attachments/assets/efb13049-7fdb-43d9-8ebe-9880a73dea6f" />
+
+Above you can see the logs that show the password failure.
+
+## Deliverable #6:
+
+Login to log01 via mgmt01, and show the failed login from mgmt01.
+<img width="847" height="350" alt="image" src="https://github.com/user-attachments/assets/82561fbb-771a-44c7-974d-ce3111dfa712" />
+
+
+## Adjusting fw01 for authentication messages
+Now we adjust fw01 for sending authentication messages from fw01 to log01.
+
+```
+configure
+set system syslog remote 172.16.50.5 facility authpriv level info
+commit
+save
+```
+## Deliverable #7:
+
+Below is a screenshot of the tree structure of log01's var/log/remote-syslog directory as well as the failed login message from fw01. (Create these failed attempts prior to demonstrating yourself).
+<img width="596" height="438" alt="image" src="https://github.com/user-attachments/assets/1dff4c07-0179-49d6-9ccb-606f1c1e236a" />
+<img width="847" height="444" alt="image" src="https://github.com/user-attachments/assets/e1445d1c-958a-4d09-b232-dde04ec19db6" />
+
+
+
