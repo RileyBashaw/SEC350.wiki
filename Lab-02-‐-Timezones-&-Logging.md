@@ -5,11 +5,14 @@ This Timezones and Logging Lab is meant to demonstrate adding timezones, timesta
 
 As you can see in the following screenshot, there is no additional timestamp information to our log file:
 
-[Insert Screenshot]
+<img width="636" height="197" alt="image" src="https://github.com/user-attachments/assets/1b25ee78-4604-4f15-97b9-33779399c3c7" />
+
 
 ## On rw01
 Edit the main rsyslog file and comment out the above line:
-[Insert Screenshot]
+<img width="386" height="282" alt="image" src="https://github.com/user-attachments/assets/682442c3-c8bb-4834-bd17-b40462628e5a" />
+
+
 
 Rsyslog will not use high-detail timestamps by default, so we have to turn them on.
 
