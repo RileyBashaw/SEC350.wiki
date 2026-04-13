@@ -3,9 +3,14 @@ This Timezones and Logging Lab is meant to demonstrate adding timezones, timesta
 
 ## Timezones
 
-As you can see in the following screenshot, there is no additional timestamp information to our log file:
+As you can see while typing the following command, there will be limited information regarding timezone or year.
 
-<img width="636" height="197" alt="image" src="https://github.com/user-attachments/assets/1b25ee78-4604-4f15-97b9-33779399c3c7" />
+```
+logger -t test timingiseverything
+sudo cat /var/log/syslog | grep timingiseverything
+```
+
+
 
 
 ## On rw01
@@ -22,7 +27,7 @@ Restart rysyslog:
 
 # Deliverable #1:
 Show the log with the additional timestamp details.
-[Insert Image]
+<img width="636" height="197" alt="image" src="https://github.com/user-attachments/assets/1b25ee78-4604-4f15-97b9-33779399c3c7" />
 
 ## On web01
 
@@ -30,7 +35,8 @@ Make edits to the rsyslog.conf file:
 
 ```sudo nano /etc/rsyslog.conf```
 
-[Insert Image]
+<img width="627" height="397" alt="image" src="https://github.com/user-attachments/assets/303f647e-5045-45b5-8ba6-83a49e11623e" />
+
 
 Comment out the rsyslog line shown in the screenshot above:
 
@@ -38,7 +44,8 @@ Comment out the rsyslog line shown in the screenshot above:
 
 # Deliverable #2:
 Show the log file with additional timestamp information on web01:
-[Insert Image]
+<img width="626" height="110" alt="image" src="https://github.com/user-attachments/assets/3ea65f8b-87d6-44d0-8f84-62e68d11f02d" />
+
 
 ## On log01
 Edit the rsyslog.conf file:
