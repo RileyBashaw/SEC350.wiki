@@ -49,14 +49,16 @@ Show the log file with additional timestamp information on web01:
 
 ## On log01
 Edit the rsyslog.conf file:
-[Insert Image]
+<img width="627" height="571" alt="image" src="https://github.com/user-attachments/assets/467f373d-af4e-48be-8011-662bdaa336ee" />
+
 Once again, comment out the following line shown in the screenshot above:
 
 ```sudo systemctl restart rsyslog```
 
 # Deliverable #3:
 Show the log file with additional timestamp information on log01:
-[Insert Image]
+<img width="630" height="112" alt="image" src="https://github.com/user-attachments/assets/728f5991-5860-477b-b75b-4f36951eed43" />
+
 
 ## Set up the mgmt01 VM
 
@@ -95,4 +97,22 @@ set nat source rule 20 translation address masquerade
 commit 
 save
 ```
+
+<img width="629" height="349" alt="image" src="https://github.com/user-attachments/assets/a11dff8b-4ddd-4e11-b1b5-4163c32dfe5e" />
+
+# DNS Forwarding
+
+Apply the following command:
+
+```
+configure
+set service dns forwarding listen-address 172.16.150.2 
+set service dns forwarding allow-from 172.16.150.0/24 
+commit 
+save
+```
+<img width="631" height="204" alt="image" src="https://github.com/user-attachments/assets/d69dbd62-52e7-4d87-a329-dfcbf0e7a8ce" />
+
+
+# Deliverable 4
 
