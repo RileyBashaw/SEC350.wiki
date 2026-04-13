@@ -131,3 +131,6 @@ sudo nano /etc/rsyslog.conf
 ```
 <img width="627" height="306" alt="image" src="https://github.com/user-attachments/assets/03409f86-5218-435f-811a-e1bc81d1b94f" />
 
+# Rsyslog Drop-In File from SEC350 Github
+
+This configuration file will create and name files based on the hostname it comes from, the date, and name of the process logged. The input for this will be over 514 UDP with the RemoteDevice ruleset. This utilizes dynamic template configuration.
