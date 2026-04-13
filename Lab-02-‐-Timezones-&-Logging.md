@@ -117,7 +117,7 @@ save
 # Deliverable 4
 <img width="634" height="269" alt="image" src="https://github.com/user-attachments/assets/8b6d269e-ac99-401c-a474-8958db6f9f70" />
 
-**** Side note; HAD DIFFICULTY GETTING MGMT01 to stop crashing w/ Chrome Remote Desktop, but it was installed and showing as online.
+** Side note; HAD DIFFICULTY GETTING MGMT01 to stop crashing w/ Chrome Remote Desktop, but it was installed and showing as online. **
 
 
 ## Log Organization with log01
