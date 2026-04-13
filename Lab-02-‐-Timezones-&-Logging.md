@@ -70,4 +70,19 @@ Edit connection> Wired Connection 1> Manual IPV4 Connection: 172.16.150.10/24
 For both DNS and Gateway: 172.16.150.2
 
 
+## LAN NAT Rule & DNS Forwarding via fw01 VM
+
+This rule is being added in order to allow for additional DNS entries to contain the new listening addres in addition to the ip addresses allowed for LAN.
+
+# NAT Rule
+
+```
+configure 
+set nat source rule 20 description "NAT FROM DMZ to LAN"
+set nat source rule 20 outbound-interface name 'eth0'
+set nat source rule 20 source address 172.16.150.0/24 
+set nat source rule 20 translation address masquerade
+commit 
+save
+```
 
