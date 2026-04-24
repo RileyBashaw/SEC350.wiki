@@ -25,11 +25,6 @@ Change to the following:
 - Subnet Mask: 255.255.255.0
 - Gateway & DNS: 172.16.150.2
 
-## Deliverable #1:
-Show changes made to wks01:
-<img width="414" height="336" alt="image" src="https://github.com/user-attachments/assets/cc6180a6-7d58-4ffe-913f-4e1b4ed63746" />
-
-
 ## Create Source Rule 30 for NAT FROM MGMT to WAN
 Add a new management network that sits behind fw-mgmt and connects to fw01's LAN interface. Rule 30 is needed in order to connect MGMT to the internet.
 
@@ -55,3 +50,84 @@ save
 ```
 <img width="470" height="193" alt="image" src="https://github.com/user-attachments/assets/09a02558-b549-419b-b646-0d7f0557413b" />
 
+
+## Deliverable #1:
+Show changes made to wks01:
+<img width="414" height="336" alt="image" src="https://github.com/user-attachments/assets/cc6180a6-7d58-4ffe-913f-4e1b4ed63746" />
+
+## Deliverable #2:
+<img width="702" height="460" alt="image" src="https://github.com/user-attachments/assets/7ef27432-7a1f-49ce-9e78-a9b797fdd9fd" />
+
+
+## Configure fw-mgmt
+
+In prior labs, we only had mgmt01 to utilize on the LAN. This mgmt firewall is going to separate the main LAN from production, this way if an attacker were to compromise the production network, they would be unable to access admin tools and servers.
+
+# Add LAN and MGMT Interface
+<img width="555" height="74" alt="image" src="https://github.com/user-attachments/assets/eedf2926-922d-4995-a117-97fe60928b61" />
+
+Add LAN to net0
+Add MGMT to net1
+
+# Hostname
+
+```
+configure
+set system host-name fw-mgmt-riley
+commit 
+save
+exit
+```
+
+# Set Description & IP For Interfaces
+
+MGMT SEC350-LAN = 172.16.150.3
+FW01 LAN is 172.16.150.2
+
+```
+configure
+set interfaces ethernet eth0 description SEC350-LAN
+set interfaces ethernet eth1 description SEC350-MGMT
+set interfaces ethernet eth0 address 172.16.150.3/24
+set interfaces ethernet eth1 address 172.16.200.2/28
+commit 
+save
+```
+
+<img width="471" height="495" alt="image" src="https://github.com/user-attachments/assets/a9a99a6f-3834-4382-9695-a4b87ecc446e" />
+
+# Gateway & DNS Config
+
+Set the static route, name server on the FW01 LAN interface address, and set DNS forwarding so requests can make it from the management subnet and interface.
+
+```
+configure 
+
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2 
+
+set system name-server 172.16.150.2
+
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+set service dns forwarding system
+
+commit
+save
+```
+<img width="626" height="244" alt="image" src="https://github.com/user-attachments/assets/41a96ee8-224c-4373-bf87-d57f16a8e0b0" />
+
+## Configure mgmt02
+
+mgmt02 is a Windows server on mgmt network, and uses the mgmt interface for GW and DNS.
+
+Make sure it is added to the MGMT interface in Proxmox.
+
+# Named User & Hostname
+Refer to the wks01 configuration at the top for this:
+
+#Network Config:
+<img width="320" height="315" alt="image" src="https://github.com/user-attachments/assets/777a9901-f8fa-4aef-8b02-5f9c7e688e70" />
+
+## RIP on FW01 and FW-MGMT
+
+RIP will allow us to simplify routing from NAT to MGMT to LAN and WAN to LAN.
