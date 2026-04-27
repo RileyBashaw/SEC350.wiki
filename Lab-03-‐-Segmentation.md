@@ -130,4 +130,18 @@ Refer to the wks01 configuration at the top for this:
 
 ## RIP on FW01 and FW-MGMT
 
-RIP will allow us to simplify routing from NAT to MGMT to LAN and WAN to LAN.
+RIP will allow us to simplify routing from NAT to MGMT to LAN and WAN to LAN. We will configure both so they are aware of eachothers attached networks.
+
+#fw01 config
+
+Enable RIP on eth1 (LAN) to advertise the DMZ.
+
+```
+configure
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+commit
+save 
+```
+<img width="350" height="119" alt="image" src="https://github.com/user-attachments/assets/768932eb-387c-4792-84b5-63471739ea5e" />
+
