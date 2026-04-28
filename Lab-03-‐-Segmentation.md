@@ -155,8 +155,79 @@ commit
 save 
 ```
 
+<img width="390" height="81" alt="image" src="https://github.com/user-attachments/assets/baaa10c1-8f84-4c85-9e5e-257f5d984e1f" />
+
+## Deliverable 3
+<img width="594" height="359" alt="image" src="https://github.com/user-attachments/assets/9693dc43-3260-4f6b-a393-aaaf76602d82" />
 
 
+## Wazuh Box Config
+
+The Wazuh box is used for security monitoring that collects logs and security events from systems you have added across your network. This will replace the old log server, as it will give more intricate details about our network and system events, including a proper dashboard alongside additional panels.
+
+# SHUTDOWN YOUR LOG01 SERVER!
+
+[Wazuh Documentation](https://documentation.wazuh.com/current/getting-started/index.html)
+
+Add Wazuh to the MGMT Interface
+
+Hostname & Sudo User
+```
+sudo hostnamectl set-hostname wazuh-connor
+sudo adduser connor
+sudo passwd connor
+sudo usermod -aG sudo connor
+```
+
+
+Configure the following for the netplan and use the following file path: /etc/netplan/50-cloud-init.yaml
+
+```
+sudo nano /etc/netplan/50-cloud-init.yaml
+```
+<img width="627" height="347" alt="image" src="https://github.com/user-attachments/assets/61c29e80-b6eb-4cc7-ba40-27a150236d3c" />
+
+```
+sudo netplan apply
+```
+
+
+## Deliverable #4:
+<img width="620" height="297" alt="image" src="https://github.com/user-attachments/assets/1bdfc79a-f50b-4b26-9de7-169e40f65b7f" />
+
+
+## Update Client Logging Configurations
+
+# On web01, remove the ryslog addition from /etc/rsyslog.d
+```
+cd /etc/rsyslog.d
+rm -f sec350.conf
+```
+
+# On fw01, remove the syslog host 172.16.50.5 from configuration
+```
+configure
+delete system syslog remote 172.16.50.5
+commit
+save
+```
+
+## Deliverable #5:
+<img width="629" height="290" alt="image" src="https://github.com/user-attachments/assets/ff969c93-0f9c-440c-87bb-2779ec01df25" />
+
+
+## Deliverable #6:
+<img width="623" height="174" alt="image" src="https://github.com/user-attachments/assets/3099c39a-8e94-47de-9604-db775ce591b2" />
+
+
+## Deliverable #7:
+fw01
+<img width="625" height="244" alt="image" src="https://github.com/user-attachments/assets/bdfc1d2c-273e-45f4-b36c-62d4492c73ad" />
+<img width="625" height="474" alt="image" src="https://github.com/user-attachments/assets/f55bd042-63a0-4bfa-b495-25ae8cc83030" />
+<img width="625" height="450" alt="image" src="https://github.com/user-attachments/assets/c1938cfd-5254-4fb9-ba74-9d140167fec5" />
+
+fw-mgmt
+<img width="627" height="311" alt="image" src="https://github.com/user-attachments/assets/3eca76ae-c0ed-445a-b2ab-5f81f9a63cca" />
 
 
 
