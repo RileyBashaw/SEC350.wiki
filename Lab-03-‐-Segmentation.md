@@ -145,3 +145,18 @@ save
 ```
 <img width="350" height="119" alt="image" src="https://github.com/user-attachments/assets/768932eb-387c-4792-84b5-63471739ea5e" />
 
+# fw-mgmt
+
+```
+configure
+set protocols rip interface eth0
+set protocols rip network 172.16.200.0/28
+commit
+save 
+```
+
+
+
+
+
+
