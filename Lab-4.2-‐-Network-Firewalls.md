@@ -153,4 +153,165 @@ set firewall zone LAN from WAN firewall name WAN-to-LAN
 commit save
 ```
 
+Allow WAN traffic back
+```
+set firewall ipv4 name WAN-to-LAN rule 1 action accept
+set firewall ipv4 name WAN-to-LAN rule 1 Description "WAN back to LAN"
+set firewall ipv4 name WAN-to-LAN rule 1 state established
+commit save
+```
+## Deliverable #5:
+<img width="627" height="244" alt="image" src="https://github.com/user-attachments/assets/f479661b-b7ea-4ad2-aae6-d656cef1f2ba" />
+Above you can see  LAN-to-WAN browsing session between wks01 and champlain.edu.
+
+## Configure LAN to DMZ Firewall
+Create Firewall rules that allow the following:
+Port 22/tcp from mgmt01 (172.16.50.10) to DMZ
+Port 80/tcp from LAN to web01 (172.16.50.3)
+
+# Firewall rule allowing Port 80/tcp from LAN to web01
+```
+set firewall ipv4 name LAN-to-DMZ rule 10 action accept 
+set firewall ipv4 name LAN-to-DMZ rule 10 description "Allow HTTP from LAN to web01"
+set firewall ipv4 name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall ipv4 name LAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name LAN-to-DMZ rule 10 protocol tcp
+commit save
+```
+# Firewall rule allowing for Port 22/tcp from mgmt01 to DMZ
+```
+set firewall ipv4 name LAN-to-DMZ rule 20 action accept 
+set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow SSH from mgmt01 to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.0/29
+set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
+commit save
+```
+
+# Allow the connection back
+```
+set firewall ipv4 name DMZ-to-LAN rule 1 action accept 
+set firewall ipv4 name DMZ-to-LAN rule 1 description "DMZ back out to LAN"
+set firewall ipv4 name DMZ-to-LAN rule 1 state established
+commit save
+```
+
+## Deliverable #6:
+<img width="625" height="272" alt="image" src="https://github.com/user-attachments/assets/1c9bf104-6ed6-4939-946e-ea2e4a9d5553" />
+Above you can see a screenshot of a successful web session between wks01 and web01.
+
+## Deliverable #7:
+SSH into web01 from the username testwazuhafterfirewall. Attempt until the session is closed by web01. Show the security event on Wazuh after fw01 was configured.
+<img width="627" height="373" alt="image" src="https://github.com/user-attachments/assets/3cbb6c07-a507-4b5c-a687-e5c294bd3ade" />
+<img width="624" height="451" alt="image" src="https://github.com/user-attachments/assets/8e06fef5-a1f8-4424-bbe1-5dfa5c15f72c" />
+
+## Configure fw-mgmt
+Create and link firewall zones to the network interfaces eth0, eth1
+```
+set firewall zone LAN
+set firewall zone MGMT
+set firewall zone LAN member interface eth0
+set firewall zone MGMT member interface eth1
+commit save
+```
+
+Create default drop and log rules
+```
+set firewall ipv4 name LAN-to-MGMT default-action drop
+set firewall ipv4 name MGMT-to-LAN default-action drop
+set firewall ipv4 name LAN-to-MGMT default-log
+set firewall ipv4 name MGMT-to-LAN default-log
+commit save
+```
+
+Assign the Firewalls to the Zones
+```
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+commit save
+```
+
+## LAN to MGMT
+
+Create a Firewall that:
+- Allows 1514,1515/tcp from LAN to wazuh
+- Allows 443/tcp from mgmt01 on LAN to wazuh
+- Allows 22/tcp from mgmt01 on LAN to wazuh
+- Allows established traffic back through the related firewall
+
+# Firewall rule that allows ports 1514 and 1515
+```
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept 
+set firewall ipv4 name LAN-to-MGMT rule 10 description "Agent from LAN to Wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp
+```
+
+# Firewall rule that allows port 443 (HTTPS) and 22 (SSH) from mgmt01 on LAN to Wazuh
+```
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept 
+set firewall ipv4 name LAN-to-MGMT rule 20 description "HTTPS and SSH from mgmt01 to wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443,22
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
+```
+
+# Allow the connection back
+```
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+set firewall ipv4 name LAN-to-MGMT rule 1 description "LAN back to MGMT"
+set firewall ipv4 name LAN-to-MGMT rule 1 state established
+```
+
+## MGMT to LAN
+Create a Firewall from MGMT to LAN that:
+- Allows MGMT to initiate any connection to the LAN
+- Allows MGMT to initiate any connection to the DMZ
+- Allows established traffic back again
+
+# Firewall rule that allows for MGMT to initiate a connection to LAN
+```
+set firewall ipv4 name MGMT-to-LAN rule 10 action accept 
+set firewall ipv4 name MGMT-to-LAN rule 10 description "MGMT to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 10 destination address 172.16.150.0/24 
+```
+
+# Firewall rule that allows MGMT to initiate a connection to DMZ
+```
+set firewall ipv4 name MGMT-to-LAN rule 20 action accept 
+set firewall ipv4 name MGMT-to-LAN rule 20 description "MGMT to DMZ"
+set firewall ipv4 name MGMT-to-LAN rule 20 destination address 172.16.50.0/29
+```
+
+# Firewall rule that allows established connection back
+```
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept 
+set firewall ipv4 name MGMT-to-LAN rule 1 description "MGMT back out to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 1 state established
+```
+
+## Deliverable #8:
+Provide a screenshot(s) providing the commands/info shown below
+<img width="623" height="358" alt="image" src="https://github.com/user-attachments/assets/d92a0c08-2e99-4b6a-a607-732ec42a6f2d" />
+<img width="627" height="387" alt="image" src="https://github.com/user-attachments/assets/6cdb4a66-310c-4dea-a5c9-482aa28b984b" />
+
+## Deliverable #9:
+Provide the output of: show zone on fw-mgmt (My command was slightly different, as shown)
+<img width="624" height="103" alt="image" src="https://github.com/user-attachments/assets/e06deca1-f8e9-4f8c-bb6c-66bece6b525a" />
+
+## Deliverable #10:
+Provide the output of: show firewall name LAN-TO-MGMT (My command was slightly different, as shown)
+<img width="625" height="279" alt="image" src="https://github.com/user-attachments/assets/70dced0f-e3d8-47a0-ad6a-20c6ffadaf82" />
+
+## Deliverable #11:
+Provide the output of: show firewall name MGMT-TO-LAN (My command was slightly different, as shown)
+<img width="627" height="202" alt="image" src="https://github.com/user-attachments/assets/bc812d3d-b454-4858-84f6-73b6dd34205e" />
+
+## Deliverable #12:
+From mgmt01, run ssh test on web01 with a tag that would indicate this is a test from fw-mgmt. Show a screenshot of the log within Wazuh.
+<img width="620" height="151" alt="image" src="https://github.com/user-attachments/assets/20deeb7d-1c51-4e6a-bf07-d8f2ca8f19c2" />
+<img width="622" height="358" alt="image" src="https://github.com/user-attachments/assets/d328335d-8197-4537-92e5-225ba6b81d13" />
 
