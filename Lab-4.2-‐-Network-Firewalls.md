@@ -312,6 +312,7 @@ Provide the output of: show firewall name MGMT-TO-LAN (My command was slightly d
 
 ## Deliverable #12:
 From mgmt01, run ssh test on web01 with a tag that would indicate this is a test from fw-mgmt. Show a screenshot of the log within Wazuh.
+
 <img width="620" height="151" alt="image" src="https://github.com/user-attachments/assets/20deeb7d-1c51-4e6a-bf07-d8f2ca8f19c2" />
 <img width="622" height="358" alt="image" src="https://github.com/user-attachments/assets/d328335d-8197-4537-92e5-225ba6b81d13" />
 
