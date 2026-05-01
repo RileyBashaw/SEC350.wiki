@@ -14,3 +14,27 @@ set firewall zone DMZ member interface eth1
 set firewall zone LAN member interface eth2
 commit save
 ```
+# For Firewalls: Create default drop & log rules
+This will prevent traffic between zones unless specified by a created ruleset.
+```
+set firewall ipv4 name WAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-WAN default-action drop
+set firewall ipv4 name WAN-to-DMZ default-log 
+set firewall ipv4 name DMZ-to-WAN default-log
+commit save
+```
+
+# Assign Firewalls to Zones
+```
+set firewall zone WAN from DMZ firewall name DMZ-to-WAN 
+set firewall zone DMZ from WAN firewall name WAN-to-DMZ 
+commit
+save
+```
+
+## Attempt to connect to web01 via rw01 with new firewall rules
+It should fail with the new ruleset.
+
+
+
+
