@@ -1,5 +1,5 @@
 ## Lab Overview
-I was unable to fully complete this lab within the time I had, so I was able to get to Deliverable 3 and a bit past that for the work completed.
+I was unable to fully complete this lab within the time I had, so I was able to get to Deliverable 3 and a bit past that for the work completed. Overall, the goal of the lab was to set up SSH from WAN to Jump, restrict rw01's access to our network, and configure our jump box!
 
 
 # Remove Static route from rw01
