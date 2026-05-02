@@ -86,6 +86,59 @@ set firewall name LAN-to-DMZ rule 20 source address '172.16.150.10'
 commit save
 ```
 
+# Ensure that fw01 is only listening for SSH on LAN interface (172.16.150.2) and not all (0.0.0.0/0)
+If SSH listens on all interfaces that means it's exposed on all of the network interfaces and susceptible to attacks. Setting it to only listen on LAN interface means that SSH is only accessible from our internal management network.
+
+```
+set service ssh listen-address 172.16.150.2
+delete service ssh listen-address 0.0.0.0
+commit save
+```
+
+## Key Generation on rw01
+Create a dedicated key pair that will be used for SSH access to jump.
+```
+ssh-keygen -t ed25519 -C "jump-access-key" -f ~/.ssh/jump_key
+```
+Leave all info as default!
+<img width="611" height="334" alt="image" src="https://github.com/user-attachments/assets/5e318219-da6b-4fc7-a8e1-6f334ce2c2bd" />
+
+## Passwordless user on jump
+```
+sudo adduser --disabled-password connor-jump
+```
+<img width="624" height="300" alt="image" src="https://github.com/user-attachments/assets/777ea9fd-bec8-43f0-9862-9d3e21ad8763" />
+
+## Create port forward for tcp/22 for SSH on the firewall and redirect to jump
+This will allow us to copy rw01's public key to jump and redirect ssh traffic to 172.16.50.4.
+
+```
+set nat destination rule 20 description "SSH->JUMP"
+set nat destination rule 20 destination port 22
+set nat destination rule 20 inbound-interface name eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+commit save
+```
+
+## Change WAN-TO-DMZ so you can SSH from WAN to jump
+This will allow us to copy rw01's public key to jump.
+```
+set firewall ipv4 name WAN-to-DMZ rule 20 action accept
+set firewall ipv4 name WAN-to-DMZ rule 20 description "Allow SSH from WAN to jump"
+set firewall ipv4 name WAN-to-DMZ rule 20 source address 10.0.17.0/24
+set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
+set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
+commit save
+```
+
+
+# Note: This marks as far as I got in documentation for this lab as the VMs were then shut down at the time.
+
+
+
 
 
 
