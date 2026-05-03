@@ -173,10 +173,10 @@ Add Wazuh to the MGMT Interface
 
 Hostname & Sudo User
 ```
-sudo hostnamectl set-hostname wazuh-connor
-sudo adduser connor
-sudo passwd connor
-sudo usermod -aG sudo connor
+sudo hostnamectl set-hostname wazuh-riley
+sudo adduser riley
+sudo passwd riley
+sudo usermod -aG sudo riley
 ```
 
 
